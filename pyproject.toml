@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "python-plugin-system"
+version = "1.0.0"
+description = "Generic plugin system for python"
+requires-python = ">=3.8"
+
+[tool.setuptools.packages.find]
+where = ["src"]
