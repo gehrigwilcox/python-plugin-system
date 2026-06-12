@@ -133,6 +133,30 @@ Factory function. Creates a `PluginRegistry` instance.
 
 Plugin loading is **lazy** — a category's entry points are only scanned the first time that category is accessed.
 
+### `instantiate_plugin(...)` and `create_plugin(...)`
+
+Use these helpers when your application wants registry lookup plus consistent class/callable/instance materialization in one place.
+
+```python
+from plugin_registry import create_plugin, instantiate_plugin
+
+plugin = registry.get("models", "transformer")
+model_class = instantiate_plugin(
+    plugin,
+    category="models",
+    key="transformer",
+    args=(),
+    kwargs={},
+).__class__
+
+model = create_plugin(
+    "models",
+    "transformer",
+    hidden_size=256,
+    plugin_registry=registry,
+)
+```
+
 ---
 
 ## Writing a third-party plugin

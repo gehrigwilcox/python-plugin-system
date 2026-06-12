@@ -1,4 +1,5 @@
 from importlib.metadata import entry_points
+import inspect
 from typing import Any
 
 class PluginRegistry:
@@ -15,13 +16,38 @@ class PluginRegistry:
         self._loaded: set[str] = set()
         self._plugins: dict[str, dict[str, Any]] = {}
 
+    def _materialize_plugin(self, plugin_obj: Any) -> Any:
+        """
+        Materialize an entry-point target into a usable plugin object.
+
+        - Classes with a no-arg constructor are instantiated for convenience.
+        - Classes that require/configure constructor args are returned as classes.
+        - Non-class targets are returned unchanged.
+        """
+        if not inspect.isclass(plugin_obj):
+            return plugin_obj
+
+        try:
+            signature = inspect.signature(plugin_obj)
+        except (TypeError, ValueError):
+            return plugin_obj
+
+        for param in signature.parameters.values():
+            if param.kind in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD):
+                continue
+            if param.default is inspect.Parameter.empty:
+                return plugin_obj
+
+        return plugin_obj()
+
     def _ensure_loaded(self, category: str):
         if category in self._loaded:
             return
         group = f"{self._namespace}.{category}"
         self._plugins.setdefault(category, {})
         for ep in entry_points(group=group):
-            self._plugins[category][ep.name] = ep.load()()
+            loaded = ep.load()
+            self._plugins[category][ep.name] = self._materialize_plugin(loaded)
         self._loaded.add(category)
 
     def get(self, category: str, key: str) -> Any:
