@@ -27,7 +27,7 @@ pip install git+https://github.com/gehrigwilcox/python-plugin-system.git
 Or pin a specific version (recommended):
 
 ```bash
-pip install git+https://github.com/gehrigwilcox/python-plugin-system.git@v1.0.0
+pip install git+https://github.com/gehrigwilcox/python-plugin-system.git@1.1.1
 ```
 
 Or declare it as a dependency in your `pyproject.toml`:
@@ -35,7 +35,7 @@ Or declare it as a dependency in your `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-    "plugin-registry @ git+https://github.com/gehrigwilcox/python-plugin-system.git@v1.0.0"
+    "plugin-registry @ git+https://github.com/gehrigwilcox/python-plugin-system.git@1.1.1"
 ]
 ```
 
@@ -68,7 +68,7 @@ name = "my_project"
 version = "0.1.0"
 requires-python = ">=3.8"
 dependencies = [
-    "plugin-registry @ git+https://github.com/gehrigwilcox/python-plugin-system.git@v1.0.0"
+    "plugin-registry @ git+https://github.com/gehrigwilcox/python-plugin-system.git@1.1.1"
 ]
 
 [tool.setuptools.packages.find]
